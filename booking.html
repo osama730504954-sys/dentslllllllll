@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز موعد - عيادة الابتسامة الجميلة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>حجز موعد</h1>
+        <p>املأ البيانات أدناه لتأكيد موعدك معنا</p>
+    </header>
+
+    <section class="booking-section">
+        <form id="bookingForm" onsubmit="sendWhatsApp(event)">
+            <label>الاسم الكامل:</label>
+            <input type="text" id="name" required>
+
+            <label>رقم الهاتف:</label>
+            <input type="tel" id="phone" required>
+
+            <label>تاريخ الموعد:</label>
+            <input type="date" id="date" required>
+
+            <label>نوع الخدمة:</label>
+            <select id="service" required>
+        <option value="">اختر الخدمة</option>
+        <option>تنظيف الأسنان</option>
+        <option>تبييض الأسنان</option>
+        <option>تقويم الأسنان</option>
+        <option>خلع أو حشو</option>
+      </select>
+
+            <button type="submit" class="whatsapp-btn">إرسال الحجز عبر واتساب</button>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <p>© 2025 جميع الحقوق محفوظة لعيادة الابتسامة الجميلة</p>
+    </footer>
+
+    <script>
+        function sendWhatsApp(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const date = document.getElementById('date').value;
+            const service = document.getElementById('service').value;
+
+            // ضع رقم واتساب العيادة هنا مع رمز الدولة (بدون +)
+            const clinicNumber = "967730504954";
+
+            const message = `مرحباً، أرغب بحجز موعد:\n\n👤 الاسم: ${name}\n📞 الهاتف: ${phone}\n📅 التاريخ: ${date}\n💎 الخدمة: ${service}`;
+            const url = `https://wa.me/${clinicNumber}?text=${encodeURIComponent(message)}`;
+
+            window.open(url, "_blank");
+        }
+    </script>
+
+</body>
+
+</html>
